@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday My Mona!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <audio id="music" loop>
+        <source src="music.m4a" type="audio/mp4">
+    </audio>
+
+    <header>
+        <p class="small-title">A LITTLE GIFT FOR SOMEONE SPECIAL</p>
+        <h1>HAPPY BIRTHDAY<br>MONA!</h1>
+        <p class="subtitle">Welcome to your little nightmare ♡</p>
+
+        <button onclick="openGift()">OPEN YOUR GIFT ♡</button>
+        <button onclick="toggleMusic()">♫ PLAY / PAUSE MUSIC</button>
+    </header>
+
+    <main id="gift" class="hidden">
+
+        <section class="intro">
+            <h2>♡ THIS DAY IS YOURS ♡</h2>
+            <p>
+                Today is all about you, Mona.
+                I made this little corner of the internet
+                just for you!
+            </p>
+        </section>
+
+        <section class="characters">
+            <h2>YOUR LITTLE OBSESSIONS</h2>
+
+            <div class="character-card">
+                <img src="./pics/jeff.jpg" alt="Jeff the Killer">
+                <h3>Jeff the Killer</h3>
+                <p>Your favorite nightmare...</p>
+            </div>
+
+            <div class="character-card">
+                <img src="./pics/nina.jpg" alt="Nina the Killer">
+                <h3>Nina the Killer</h3>
+                <p>A little bit of chaos ♡</p>
+            </div>
+        </section>
+
+        <section class="memories">
+            <h2>OUR LITTLE MEMORIES</h2>
+
+            <div class="photo-card">
+                <img src="./pics/photo1.jpg" alt="Our memory">
+                <p>One of my favorite memories ♡</p>
+            </div>
+
+            <div class="photo-card">
+                <img src="./pics/photo2.jpg" alt="Another memory">
+                <p>Just us being us.</p>
+            </div>
+
+             <div class="photo-card">
+                <img src="./pics/match.png" alt="First matching pfp">
+                <p>Our first matching pfp in dc.</p>
+            </div>
+
+            <div class="video-card">
+        <video controls playsinline preload="metadata">
+            <source src="./pics/alzzmy.mp4" type="video/mp4">
+        </video>
+        <h3>َAn old clip of us dancing in alzzmy</h3>
+    </div>
+
+    <div class="video-card">
+        <video controls playsinline preload="metadata">
+            <source src="./pics/i wanna run away.mp4" type="video/mp4">
+        </video>
+        <h3>We laughed so hard that day<h3>
+    </div>
+
+        </section>
+
+        <section class="letter">
+            <h2>A LETTER FOR YOU</h2>
+            <p>
+                To my dearest Mona,<br><br>
+
+Happy birthday, my sweetest girl. ♡
+
+I wish I could find the perfect words to explain how much you mean to me, but somehow, every word feels too small when it comes to you.
+
+It’s been two years since our paths crossed, two years of knowing you, laughing with you, sharing little moments, and creating memories through a screen. And yet, you’ve never felt like someone who’s far away. You’ve become such a special part of my life, someone I’m genuinely grateful to have found.
+
+It’s funny how someone can live so far away and still manage to feel so close to your heart. We’ve never needed to be in the same room to make memories, and even though there’s a screen between us, my affection for you has never felt any less real.
+
+I hope you know how precious you are to me. I hope life is gentle with you. I hope this new chapter brings you endless reasons to smile, beautiful surprises, unforgettable memories, and everything your heart has been quietly wishing for.
+
+And more than anything, I hope I get to celebrate many more birthdays with you. I hope that one day, we won’t have to send each other birthday wishes through a screen. I hope I can stand right next to you, wish you a happy birthday, and finally turn all those little “one day” moments into real memories.
+
+Thank you for being you. Thank you for these two years, for your presence, and for becoming someone I wouldn’t want to imagine my life without.
+
+No matter how many miles separate us, I’m always going to be grateful that somewhere in this enormous world, I found you.
+
+Happy birthday, Mona.
+
+You deserve a world as beautiful as the happiness you bring into the lives of the people who love you.<br><br>
+                With lots of love,<br>
+                Your favorite person Ronya♡
+            </p>
+        </section>
+
+        
+<section class="ending">
+    <h2>HAPPY BIRTHDAY, MONA!</h2>
+    <p>You're my favorite plot twist. ♡</p>
+
+    <button onclick="celebrate()">MAKE A WISH! ♡</button>
+
+    <div id="birthdayCake" class="hidden">
+
+        <h2>MAKE A WISH, MONA! 🎀</h2>
+
+        <div class="cake">
+            <div class="candles">
+
+                <div class="candle">
+                    <div class="flame"></div>
+                </div>
+
+                <div class="candle">
+                    <div class="flame"></div>
+                </div>
+
+                <div class="candle">
+                    <div class="flame"></div>
+                </div>
+
+                <div class="candle">
+                    <div class="flame"></div>
+                </div>
+
+                <div class="candle">
+                    <div class="flame"></div>
+                </div>
+
+            </div>
+
+            <div class="cake-top"></div>
+            <div class="cake-body"></div>
+            <div class="cake-plate"></div>
+        </div>
+
+        <p id="wishText">
+            Close your eyes and make a wish ♡
+        </p>
+
+        <button id="blowButton" onclick="blowCandles()">
+            BLOW THE CANDLES! ♡
+        </button>
+
+        <p id="finalMessage"></p>
+        
+
+    </div>
+
+    <audio id="birthdaySong" src="./pics/birthday.mp3"></audio>
+    <audio id="applause" src="./pics/applause.mp3"></audio>
+
+</section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,935 @@
+
+/* =================================
+   MONA'S LITTLE NIGHTMARE
+   PINK HORROR EDITION
+================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #100912;
+    background-image:
+        radial-gradient(circle at 10% 20%, #5b173c55 0, transparent 30%),
+        radial-gradient(circle at 90% 80%, #8b164455 0, transparent 30%);
+    color: #ffe4f0;
+    font-family: Georgia, serif;
+    text-align: center;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* BACKGROUND DECORATIONS */
+
+body::before {
+    content: "♡       ✦       ♡       ✧       ♥";
+    position: fixed;
+    top: 12%;
+    left: -20px;
+    color: #ff9ac8;
+    font-size: 22px;
+    letter-spacing: 18px;
+    opacity: 0.18;
+    pointer-events: none;
+    z-index: -1;
+}
+
+body::after {
+    content: "✧       ♡       ✦       ♡";
+    position: fixed;
+    bottom: 12%;
+    right: -20px;
+    color: #ff4d91;
+    font-size: 25px;
+    letter-spacing: 15px;
+    opacity: 0.18;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* HEADER */
+
+header {
+    min-height: 100vh;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background:
+        radial-gradient(circle at center, #76264f, #291020 55%, #100912 85%);
+    position: relative;
+    overflow: hidden;
+}
+
+header::before {
+    content: "✦  ♡  ✧  🎀  ✧  ♡  ✦";
+    position: absolute;
+    top: 12%;
+    font-size: 19px;
+    color: #ffb4d3;
+    letter-spacing: 8px;
+    opacity: 0.8;
+}
+
+header::after {
+    content: "DON'T LOOK BEHIND YOU...";
+    position: absolute;
+    bottom: 9%;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #ff8fbb;
+    opacity: 0.7;
+}
+
+.small-title {
+    color: #ff9ac8;
+    letter-spacing: 4px;
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+h1 {
+    color: #ff9ac8;
+    font-size: clamp(38px, 10vw, 75px);
+    margin: 25px 0;
+    text-shadow:
+        3px 3px #4c1935,
+        0 0 15px #ff4d91,
+        0 0 35px #a32360;
+    animation: titleGlow 3s infinite alternate;
+}
+
+.subtitle {
+    color: #f7c8dc;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+}
+
+/* BUTTONS */
+
+button {
+    background: linear-gradient(135deg, #ffacd0, #e65d9c);
+    color: #1a0d16;
+    border: 2px solid #ffc3dd;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+    box-shadow: 0 0 15px #ff4d9166;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    background: #ffc3dd;
+    transform: scale(1.06) rotate(-2deg);
+    box-shadow: 0 0 25px #ff4d91;
+}
+
+/* MAIN */
+
+main {
+    padding: 25px 15px;
+}
+
+/* SECTIONS */
+
+section {
+    padding: 55px 15px;
+    margin: 35px auto;
+    max-width: 750px;
+    background:
+        linear-gradient(145deg, #291523, #1a101e);
+    border: 1px solid #a34b77;
+    border-radius: 18px;
+    box-shadow:
+        0 0 20px #d6338440,
+        inset 0 0 20px #ff9ac80b;
+    position: relative;
+    transition: 0.3s;
+}
+
+section::before {
+    content: "♡";
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    color: #ff75ae;
+    font-size: 22px;
+    opacity: 0.8;
+}
+
+section::after {
+    content: "✧";
+    position: absolute;
+    bottom: 12px;
+    left: 18px;
+    color: #ff9ac8;
+    font-size: 20px;
+}
+
+/* HEADINGS */
+
+h2 {
+    color: #ff9ac8;
+    font-size: 25px;
+    margin-bottom: 25px;
+    text-shadow: 0 0 12px #ff4d9155;
+}
+
+h3 {
+    color: #ffb4d3;
+    margin: 15px;
+}
+
+section p {
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+/* CHARACTER CARDS AND PHOTOS */
+
+.character-card,
+.photo-card {
+    background: linear-gradient(145deg, #421e39, #241426);
+    border: 1px solid #d36a9c;
+    border-radius: 15px;
+    padding: 15px;
+    margin: 20px auto;
+    max-width: 330px;
+    box-shadow: 5px 5px 0 #8e315d55;
+    position: relative;
+    transition: 0.3s ease;
+}
+
+.character-card:hover,
+.photo-card:hover {
+    transform: rotate(-2deg) translateY(-5px);
+    box-shadow: 0 0 22px #ff4d9180;
+}
+
+.character-card::before {
+    content: "♡";
+    position: absolute;
+    top: -13px;
+    left: -8px;
+    font-size: 28px;
+    color: #ff8fbb;
+    z-index: 2;
+}
+
+.character-card img,
+.photo-card img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 10px;
+    background-color: #51263f;
+    border: 2px solid #b65383;
+}
+
+/* LETTER */
+
+.letter {
+    background:
+        linear-gradient(145deg, #321829, #211321);
+    border-style: dashed;
+    border-color: #ff9ac8;
+}
+
+.letter p {
+    text-align: left;
+    padding: 15px;
+    color: #f8c9dd;
+}
+
+/* ENDING */
+
+.ending {
+    background:
+        radial-gradient(circle at top, #722747, #211321 75%);
+    border: 2px dashed #ff9ac8;
+}
+
+#surprise {
+    color: #ff9ac8;
+    margin-top: 25px;
+    font-size: 19px;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 25px 10px;
+    color: #c982a5;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+footer::before {
+    content: "♡ ✧ 🎀 ✧ ♡";
+    display: block;
+    margin-bottom: 12px;
+    font-size: 20px;
+}
+
+/* HIDDEN */
+
+.hidden {
+    display: none !important;
+}
+
+/* =================================
+   BIRTHDAY CAKE
+================================= */
+
+#birthdayCake {
+    margin-top: 40px;
+    padding: 25px 10px;
+    animation: appear 1s ease;
+}
+
+.cake {
+    position: relative;
+    width: 260px;
+    margin: 70px auto 35px;
+    filter: drop-shadow(0 0 15px #ff4d9166);
+}
+
+.candles {
+    display: flex;
+    justify-content: center;
+    gap: 17px;
+    position: relative;
+    z-index: 3;
+}
+
+.candle {
+    width: 12px;
+    height: 48px;
+    background: repeating-linear-gradient(
+        45deg,
+        #ff9ac8,
+        #ff9ac8 5px,
+        #fff0f6 5px,
+        #fff0f6 10px
+    );
+    border-radius: 4px;
+    position: relative;
+}
+
+.flame {
+    width: 13px;
+    height: 20px;
+    background: #ffcf70;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    position: absolute;
+    top: -23px;
+    left: 0;
+    animation: flicker 0.6s infinite alternate;
+    box-shadow: 0 0 15px #ffb45c;
+}
+
+.cake-top {
+    width: 230px;
+    height: 25px;
+    background: #ffc2dc;
+    border-radius: 50%;
+    margin: -2px auto 0;
+    position: relative;
+    z-index: 2;
+}
+
+.cake-body {
+    width: 230px;
+    height: 85px;
+    background: linear-gradient(#f18bb9, #c95691);
+    border-radius: 10px 10px 25px 25px;
+    margin: -5px auto 0;
+    position: relative;
+    z-index: 1;
+}
+
+.cake-body::before {
+    content: "♡  ♡  ♡";
+    position: absolute;
+    width: 100%;
+    top: 25px;
+    color: white;
+    font-size: 23px;
+}
+
+.cake-plate {
+    width: 260px;
+    height: 15px;
+    background: #f8d6e7;
+    border-radius: 50%;
+    margin-top: -3px;
+}
+
+.extinguished .flame {
+    display: none;
+}
+
+#finalMessage {
+    color: #ff9ac8;
+    font-size: 20px;
+    margin-top: 25px;
+    text-shadow: 0 0 12px #ff4d91;
+}
+
+#birthdayCake button {
+    margin-top: 20px;
+}
+
+/* =================================
+   ANIMATIONS
+================================= */
+
+@keyframes flicker {
+    from {
+        transform: rotate(-45deg) scale(1);
+    }
+    to {
+        transform: rotate(-40deg) scale(1.15);
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes titleGlow {
+    from {
+        text-shadow: 3px 3px #4c1935, 0 0 10px #ff4d91;
+    }
+    to {
+        text-shadow: 3px 3px #4c1935, 0 0 25px #ff4d91, 0 0 40px #ff9ac8;
+    }
+}
+
+/* =================================
+   EXTRA PINK HORROR DETAILS
+================================= */
+
+/* BLOOD-RED ACCENTS */
+
+.ending h2 {
+    color: #ff83b5;
+}
+
+.ending button {
+    box-shadow: 0 0 18px #ff174d55;
+}
+
+/* DOODLE DECORATIONS */
+
+.small-title::after {
+    content: "  ✧ ♡";
+    color: #ff4d91;
+}
+
+.subtitle::before {
+    content: "♡ ";
+}
+
+.subtitle::after {
+    content: " ♡";
+}
+
+/* STICKER-LIKE EFFECTS */
+
+.photo-card {
+    transform: rotate(1deg);
+}
+
+.character-card:nth-child(even) {
+    transform: rotate(1deg);
+}
+
+.character-card:nth-child(odd) {
+    transform: rotate(-1deg);
+}
+
+/* SELECTION COLOR */
+
+::selection {
+    background: #ff9ac8;
+    color: #210d19;
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+    width: 9px;
+}
+
+::-webkit-scrollbar-track {
+    background: #100912;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #a83b70;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #ff9ac8;
+}
+
+/* =================================
+   MOBILE DESIGN
+================================= */
+
+@media screen and (max-width: 600px) {
+
+    header {
+        min-height: 100svh;
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 42px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+    section {
+        padding: 35px 15px;
+        margin: 18px auto;
+    }
+
+    .character-card img,
+    .photo-card img {
+        height: 230px;
+    }
+
+    button {
+        padding: 14px 25px;
+    }
+
+    .cake {
+        transform: scale(0.9);
+    }
+
+    header::before {
+        font-size: 15px;
+        letter-spacing: 4px;
+    }
+
+    header::after {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+}
+
+
+
+/* =================================
+   MONA'S LITTLE NIGHTMARE
+   EXTRA HORROR DECORATIONS
+================================= */
+
+/* FLOATING DOODLES */
+
+body {
+    background-attachment: fixed;
+}
+
+body::before {
+    content: "♡       ✦       ?       ✧       ♥";
+    animation: floatDoodles 7s ease-in-out infinite alternate;
+}
+
+body::after {
+    content: "✧       ♡       X_X       ✦";
+    animation: floatDoodles 9s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes floatDoodles {
+    from {
+        transform: translateY(-15px) rotate(-5deg);
+    }
+    to {
+        transform: translateY(20px) rotate(5deg);
+    }
+}
+
+/* HORROR TEXT */
+
+.small-title {
+    animation: creepyBlink 3s infinite;
+}
+
+@keyframes creepyBlink {
+    0%, 90%, 100% {
+        opacity: 1;
+    }
+    93% {
+        opacity: 0.3;
+    }
+    96% {
+        opacity: 0.8;
+    }
+}
+
+/* CREEPY HEADINGS */
+
+h2 {
+    animation: pinkGlow 3s infinite alternate;
+}
+
+@keyframes pinkGlow {
+    from {
+        text-shadow: 0 0 5px #ff4d91;
+    }
+    to {
+        text-shadow:
+            0 0 12px #ff174d,
+            0 0 25px #ff4d91;
+    }
+}
+
+/* BLOOD PINK DETAILS */
+
+section {
+    overflow: hidden;
+}
+
+section:hover {
+    border-color: #ff4d91;
+    box-shadow:
+        0 0 25px #ff174d55,
+        inset 0 0 20px #ff174d15;
+}
+
+/* STICKER EFFECT */
+
+.character-card,
+.photo-card {
+    animation: stickerAppear 0.8s ease both;
+}
+
+.character-card:hover,
+.photo-card:hover {
+    transform: rotate(2deg) scale(1.04);
+}
+
+@keyframes stickerAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px) rotate(-5deg);
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* CREEPY BUTTON */
+
+button {
+    position: relative;
+    overflow: hidden;
+}
+
+button:hover {
+    animation: buttonShake 0.25s ease;
+}
+
+@keyframes buttonShake {
+    0%, 100% {
+        transform: rotate(0);
+    }
+    25% {
+        transform: rotate(-2deg);
+    }
+    75% {
+        transform: rotate(2deg);
+    }
+}
+
+/* DARKER CAKE GLOW */
+
+.cake {
+    filter:
+        drop-shadow(0 0 12px #ff4d91)
+        drop-shadow(0 0 25px #8b1644);
+}
+
+/* CREEPY FOOTER */
+
+footer {
+    text-shadow: 0 0 8px #ff174d;
+}
+
+/* RED SELECTION */
+
+::selection {
+    background: #ff174d;
+    color: white;
+}
+
+/* RED HORROR SCROLLBAR */
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+        #ff9ac8,
+        #a32360,
+        #ff174d
+    );
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+/* VIDEO SECTION */
+
+.video-section {
+    overflow: hidden;
+}
+
+.video-card {
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 12px;
+    background: linear-gradient(145deg, #421e39, #1a101e);
+    border: 2px solid #d36a9c;
+    border-radius: 16px;
+    box-shadow: 0 0 18px #ff4d9155;
+    transition: 0.3s ease;
+}
+
+.video-card:hover {
+    transform: scale(1.02) rotate(-1deg);
+    box-shadow: 0 0 25px #ff4d91;
+}
+
+.video-card video {
+    width: 100%;
+    display: block;
+    border-radius: 10px;
+    border: 1px solid #ff9ac8;
+    background: #100912;
+}
+
+.video-card h3 {
+    margin: 15px 0 5px;
+    color: #ff9ac8;
+    letter-spacing: 3px;
+}
+
+
+/* =================================
+   PURPLE HORROR THEME
+================================= */
+
+body {
+    background-color: #100912;
+    background-image:
+        radial-gradient(circle at 10% 20%, #71349a55, transparent 30%),
+        radial-gradient(circle at 90% 80%, #43146b66, transparent 30%);
+    color: #eadcf7;
+}
+
+body::before {
+    color: #c99af5;
+}
+
+body::after {
+    color: #9b5bd1;
+}
+
+header {
+    background:
+        radial-gradient(circle at center, #54266f, #291333 55%, #100912 85%);
+}
+
+header::before {
+    color: #dfc0ff;
+}
+
+header::after {
+    color: #c99af5;
+}
+
+.small-title,
+h1,
+h2,
+#surprise,
+#finalMessage {
+    color: #c99af5;
+}
+
+h1 {
+    text-shadow:
+        3px 3px #30143f,
+        0 0 15px #9b5bd1,
+        0 0 35px #71349a;
+}
+
+button {
+    background: linear-gradient(135deg, #d9b8ff, #8952b5);
+    color: #180e20;
+    border-color: #ead7ff;
+    box-shadow: 0 0 15px #a45bdb66;
+}
+
+button:hover {
+    background: #ead7ff;
+    box-shadow: 0 0 25px #a45bdb;
+}
+
+section {
+    background: linear-gradient(145deg, #291b35, #17101e);
+    border-color: #784b99;
+    box-shadow:
+        0 0 20px #8245a540,
+        inset 0 0 20px #c99af50b;
+}
+
+section::before,
+.character-card::before {
+    color: #c99af5;
+}
+
+section::after {
+    color: #b78be0;
+}
+
+h3 {
+    color: #dfc0ff;
+}
+
+.character-card,
+.photo-card {
+    background: linear-gradient(145deg, #47245e, #24152f);
+    border-color: #a77acb;
+    box-shadow: 5px 5px 0 #71349a55;
+}
+
+.character-card img,
+.photo-card img {
+    border-color: #9b6abd;
+}
+
+.letter {
+    background: linear-gradient(145deg, #321d40, #211329);
+    border-color: #c99af5;
+}
+
+.letter p {
+    color: #e4d1f5;
+}
+
+.ending {
+    background: radial-gradient(circle at top, #54266f, #211329 75%);
+    border-color: #c99af5;
+}
+
+footer {
+    color: #b78be0;
+    text-shadow: 0 0 8px #8245a5;
+}
+
+/* PURPLE CAKE */
+
+.cake {
+    filter: drop-shadow(0 0 15px #a45bdb88);
+}
+
+.candle {
+    background: repeating-linear-gradient(
+        45deg,
+        #c99af5,
+        #c99af5 5px,
+        #fff0ff 5px,
+        #fff0ff 10px
+    );
+}
+
+.cake-top {
+    background: #dfc0ff;
+}
+
+.cake-body {
+    background: linear-gradient(#b78be0, #71349a);
+}
+
+.cake-plate {
+    background: #eadcf7;
+}
+
+/* PURPLE VIDEO CARDS */
+
+.video-card {
+    background: linear-gradient(145deg, #47245e, #1a1025);
+    border-color: #a77acb;
+    box-shadow: 0 0 18px #8245a555;
+}
+
+.video-card:hover {
+    box-shadow: 0 0 25px #a45bdb;
+}
+
+.video-card video {
+    border-color: #c99af5;
+    background: #100912;
+}
+
+.video-card h3 {
+    color: #dfc0ff;
+}
+
+/* PURPLE ANIMATIONS */
+
+@keyframes pinkGlow {
+    from {
+        text-shadow: 0 0 5px #8245a5;
+    }
+    to {
+        text-shadow: 0 0 12px #9b5bd1, 0 0 25px #c99af5;
+    }
+}
+
+/* PURPLE SCROLLBAR */
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(#c99af5, #8245a5, #43146b);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #dfc0ff;
+}
+
+::selection {
+    background: #8245a5;
+    color: white;
+}
